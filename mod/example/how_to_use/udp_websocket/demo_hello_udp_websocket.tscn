@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b6ctw8uc13erw"]
+
+[ext_resource type="PackedScene" uid="uid://c5x8qrwymu4nm" path="res://addons/2026_04_27_gdp_oled_128x64/scene/item/display_ssd_1306_128x64.tscn" id="1_b1kiq"]
+[ext_resource type="Script" uid="uid://cvjghelprvg1u" path="res://addons/2026_04_27_gdp_oled_128x64/script/network/udp/ssd_1306_udp_send_to_target.gd" id="2_5h1ql"]
+[ext_resource type="Script" uid="uid://c3b1f885bs882" path="res://addons/2026_04_27_gdp_oled_128x64_sample/mod/example/how_to_use/display_rotation/mod_ref_1306_display_rotation.gd" id="3_obegp"]
+[ext_resource type="Script" uid="uid://cx2vemldbpxkt" path="res://addons/2026_04_27_gdp_oled_128x64/script/network/udp/ssd_1306_udp_bytes_listener.gd" id="4_2g1bn"]
+[ext_resource type="Script" uid="uid://dcre1qclq8kbp" path="res://addons/2026_04_27_gdp_oled_128x64/script/network/websocket/ssd_1306_web_socket_bytes_client.gd" id="5_rq1hn"]
+
+[node name="DemoDisplayRotation" type="Node3D" unique_id=1149843414]
+
+[node name="Display128x64" parent="." unique_id=111730519 instance=ExtResource("1_b1kiq")]
+transform = Transform3D(0.9373185, 0.15184188, 0.31365284, 0.08960407, 0.7647929, -0.6380148, -0.33675686, 0.62612766, 0.703249, 0.22692871, 0, -0.41479492)
+
+[node name="QuickTestingScript" parent="Display128x64/Code" parent_id_path=PackedInt32Array(111730519, 148936503) index="3" unique_id=290874810]
+use_test = false
+
+[node name="Send UDP to Target" type="Node" parent="." unique_id=99593893]
+script = ExtResource("2_5h1ql")
+target_ip = "192.168.178.220"
+send_interval_ms = 12
+metadata/_custom_type_script = "uid://cvjghelprvg1u"
+
+[node name="Node" type="Node" parent="." unique_id=849729373 node_paths=PackedStringArray("facade")]
+script = ExtResource("3_obegp")
+facade = NodePath("../Display128x64")
+
+[node name="Timer" type="Timer" parent="Node" unique_id=1363784821]
+autostart = true
+
+[node name="Timer2" type="Timer" parent="Node" unique_id=1960083681]
+wait_time = 5.2
+autostart = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=163170033]
+transform = Transform3D(1, 0, 0, 0, 0.90514636, 0.42510012, 0, -0.42510012, 0.90514636, 0, 0.41384614, 0.25095117)
+
+[node name="server UDP" type="Node" parent="." unique_id=1940461306]
+script = ExtResource("4_2g1bn")
+metadata/_custom_type_script = "uid://cx2vemldbpxkt"
+
+[node name="Server Websocket" type="Node" parent="." unique_id=1356694150]
+script = ExtResource("5_rq1hn")
+metadata/_custom_type_script = "uid://dcre1qclq8kbp"
+
+[connection signal="on_boolean_array_updated" from="Display128x64/Code/BooleanState" to="Send UDP to Target" method="set_next_push_byte_as_array_bool"]
+[connection signal="timeout" from="Node/Timer" to="Send UDP to Target" method="send_integer_42"]
+[connection signal="timeout" from="Node/Timer2" to="Send UDP to Target" method="send_integer_2501"]
+[connection signal="on_bit_8196_received" from="server UDP" to="Display128x64" method="set_value_with_1d_array"]
+[connection signal="on_bit_8192_received" from="Server Websocket" to="Display128x64" method="set_value_with_1d_array"]
+
+[editable path="Display128x64"]
+[editable path="Display128x64/SizeAnchor/ssd_1306_128x64_display"]

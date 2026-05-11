@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://delqq0psmq1mo"]
+
+[ext_resource type="PackedScene" uid="uid://c5x8qrwymu4nm" path="res://addons/2026_04_27_gdp_oled_128x64/scene/item/display_ssd_1306_128x64.tscn" id="1_1vxw7"]
+[ext_resource type="Script" uid="uid://c3b1f885bs882" path="res://addons/2026_04_27_gdp_oled_128x64_sample/mod/example/how_to_use/display_rotation/mod_ref_1306_display_rotation.gd" id="2_wx28w"]
+
+[node name="DemoDisplayRotation" type="Node3D" unique_id=1149843414]
+
+[node name="Display128x64" parent="." unique_id=111730519 instance=ExtResource("1_1vxw7")]
+transform = Transform3D(1.0000018, 0, 0, 0, 1.0000024, 0, 0, 0, 1.0000014, 0.3092041, 0, 0.31188965)
+
+[node name="Quick Testing Script" parent="Display128x64/Code" parent_id_path=PackedInt32Array(111730519, 148936503) index="3" unique_id=290874810]
+use_test = false
+
+[node name="S1306 Example Display Rotation" type="Node" parent="." unique_id=849729373]
+script = ExtResource("2_wx28w")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=163170033]
+transform = Transform3D(1, 0, 0, 0, 0.90514636, 0.42510012, 0, -0.42510012, 0.90514636, 0, 1.101094, 1.7142768)
+
+[editable path="Display128x64"]
+[editable path="Display128x64/SizeAnchor/ssd_1306_128x64_display"]

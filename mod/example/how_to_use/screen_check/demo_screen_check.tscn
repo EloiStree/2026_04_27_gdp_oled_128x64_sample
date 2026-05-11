@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c1upse37h2bh8"]
+
+[ext_resource type="PackedScene" uid="uid://c5x8qrwymu4nm" path="res://addons/2026_04_27_gdp_oled_128x64/scene/item/display_ssd_1306_128x64.tscn" id="1_m44ui"]
+[ext_resource type="Script" uid="uid://c0f80t2ygg0rx" path="res://addons/2026_04_27_gdp_oled_128x64/script/screen_check/ssd_1306_check_display_state_from_text.gd" id="2_jtlh4"]
+[ext_resource type="Script" uid="uid://cpvtjxbtapml6" path="res://addons/2026_04_27_gdp_oled_128x64/script/screen_check/ssd_1306_text_file.gd" id="3_jtlh4"]
+[ext_resource type="Script" uid="uid://oo205cp5yt3p" path="res://addons/2026_04_27_gdp_oled_128x64/script/screen_check/ssd_1306_check_display_state_from_image.gd" id="4_wn7rk"]
+[ext_resource type="Texture2D" uid="uid://75tfuxy7otld" path="res://addons/2026_04_27_gdp_oled_128x64/2d/screen_128x64_image/godot_gear_128x64.png" id="5_68s07"]
+
+[sub_resource type="Resource" id="Resource_wn7rk"]
+script = ExtResource("3_jtlh4")
+text = "111
+111
+111"
+metadata/_custom_type_script = "uid://cpvtjxbtapml6"
+
+[node name="DemoScreenCheck" type="Node3D" unique_id=1149843414]
+
+[node name="Display128x64" parent="." unique_id=111730519 instance=ExtResource("1_m44ui")]
+transform = Transform3D(0.9895722, 0.13734779, -0.043398418, -0.14063628, 0.8561605, -0.497203, -0.031133547, 0.4981216, 0.8665488, 0.22692871, 0, -0.41479492)
+
+[node name="Quick Testing Script" parent="Display128x64/Code" parent_id_path=PackedInt32Array(111730519, 148936503) index="3" unique_id=290874810]
+use_test = false
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=163170033]
+transform = Transform3D(1, 0, 0, 0, 0.90514636, 0.42510012, 0, -0.42510012, 0.90514636, 0, 0.41384614, 0.25095117)
+
+[node name="ScreenCheck" type="Node" parent="." unique_id=654089418]
+
+[node name="Text" type="Node" parent="ScreenCheck" unique_id=879370527]
+
+[node name="ScreenSquare3x3" type="Node" parent="ScreenCheck/Text" unique_id=679460476 node_paths=PackedStringArray("ssd1306_facade")]
+script = ExtResource("2_jtlh4")
+ssd1306_facade = NodePath("../../../Display128x64")
+text_file = SubResource("Resource_wn7rk")
+metadata/_custom_type_script = "uid://c0f80t2ygg0rx"
+
+[node name="Image" type="Node" parent="ScreenCheck" unique_id=312544546]
+
+[node name="Check Image Corner" type="Node" parent="ScreenCheck/Image" unique_id=422029585 node_paths=PackedStringArray("ssd1306_facade")]
+script = ExtResource("4_wn7rk")
+ssd1306_facade = NodePath("../../../Display128x64")
+image_to_mirror = ExtResource("5_68s07")
+metadata/_custom_type_script = "uid://oo205cp5yt3p"
+
+[editable path="Display128x64"]
+[editable path="Display128x64/SizeAnchor/ssd_1306_128x64_display"]
