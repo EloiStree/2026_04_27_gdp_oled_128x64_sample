@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1upse37h2bh8"]
 
-[ext_resource type="PackedScene" uid="uid://c5x8qrwymu4nm" path="res://addons/2026_04_27_gdp_oled_128x64/scene/item/display_ssd_1306_128x64.tscn" id="1_m44ui"]
+[ext_resource type="PackedScene" uid="uid://c5x8qrwymu4nm" path="res://addons/2026_04_27_gdp_oled_128x64/scene/element/display_ssd_1306_128x64_3d_full.tscn" id="1_m44ui"]
 [ext_resource type="Script" uid="uid://c0f80t2ygg0rx" path="res://addons/2026_04_27_gdp_oled_128x64/script/screen_check/ssd_1306_check_display_state_from_text.gd" id="2_jtlh4"]
 [ext_resource type="Script" uid="uid://cpvtjxbtapml6" path="res://addons/2026_04_27_gdp_oled_128x64/script/screen_check/ssd_1306_text_file.gd" id="3_jtlh4"]
 [ext_resource type="Script" uid="uid://oo205cp5yt3p" path="res://addons/2026_04_27_gdp_oled_128x64/script/screen_check/ssd_1306_check_display_state_from_image.gd" id="4_wn7rk"]

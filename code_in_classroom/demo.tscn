@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bicnvjhvytfvs"]
+
+[ext_resource type="Script" uid="uid://cshlanbqayvt4" path="res://addons/2026_04_27_gdp_oled_128x64_sample/code_in_classroom/2026_05_12_bonjour_gdscript.gd" id="1_rbqrc"]
+[ext_resource type="PackedScene" uid="uid://bh81u2g7tk0cr" path="res://addons/2026_04_27_gdp_oled_128x64/scene/element/display_ssd_128x64_2d_rect_lite.tscn" id="2_2ohfq"]
+
+[node name="Control" type="Control" unique_id=1770716119 node_paths=PackedStringArray("screen")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rbqrc")
+screen = NodePath("DisplaySsd128x64dRectLite")
+
+[node name="DisplaySsd128x64dRectLite" parent="." unique_id=769472649 instance=ExtResource("2_2ohfq")]
+layout_mode = 1
